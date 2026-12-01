@@ -13,7 +13,7 @@ class Payment extends Model
     public const STATUS_EXPIRED = 'expired';
 
     protected $fillable = [
-        'order_id', 'registration_id', 'midtrans_order_id', 'method', 'amount', 'status',
+        'order_id', 'midtrans_order_id', 'method', 'amount', 'status',
         'snap_token', 'transaction_id', 'raw_response', 'paid_at',
     ];
 
@@ -29,10 +29,5 @@ class Payment extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
-    }
-
-    public function registration(): BelongsTo
-    {
-        return $this->belongsTo(Registration::class);
     }
 }
