@@ -6,7 +6,7 @@
     <div class="py-8">
         <div class="mx-auto max-w-5xl space-y-4 px-4 sm:px-6 lg:px-8">
             @forelse ($orders as $order)
-                <a href="{{ route('orders.show', $order) }}" class="block rounded-lg bg-white p-6 shadow hover:shadow-md">
+                <a href="{{ route('orders.show', $order) }}" class="card block p-6 hover:shadow-md">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <p class="font-mono text-sm text-gray-500">{{ $order->order_code }}</p>
@@ -22,7 +22,7 @@
                     </div>
                 </a>
             @empty
-                <div class="rounded-lg bg-white p-6 text-gray-500 shadow">
+                <div class="card p-6 text-gray-500">
                     Belum ada pesanan. <a href="{{ route('catalog.index') }}" class="text-emerald-600">Lihat katalog</a>
                 </div>
             @endforelse

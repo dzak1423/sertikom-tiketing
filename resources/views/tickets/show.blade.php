@@ -6,7 +6,7 @@
     <div class="py-8">
         <div class="mx-auto max-w-xl space-y-6 px-4 sm:px-6 lg:px-8">
             @foreach ($order->eTickets as $ticket)
-                <div class="overflow-hidden rounded-lg bg-white shadow">
+                <div class="card overflow-hidden">
                     <div class="bg-emerald-600 px-6 py-4 text-white">
                         <p class="text-xs uppercase tracking-wide">The Nice Park Rumpin</p>
                         <h3 class="text-xl font-semibold">E-Ticket</h3>
@@ -29,7 +29,7 @@
                             </div>
                         </dl>
 
-                        <button type="button" onclick="window.print()" class="rounded bg-gray-800 px-4 py-2 text-sm text-white">Cetak</button>
+                        <button type="button" onclick="window.print()" class="btn btn-dark">Cetak</button>
                     </div>
                 </div>
             @endforeach

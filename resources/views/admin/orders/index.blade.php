@@ -6,25 +6,25 @@
     <div class="py-8">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <form method="GET" class="mb-4 flex items-center gap-2 text-sm">
-                <select name="status" class="rounded-md border-gray-300">
+                <select name="status" class="rounded-md">
                     <option value="">Semua status</option>
                     @foreach (['pending_review','pending_payment','paid','completed','rejected','expired','cancelled'] as $s)
                         <option value="{{ $s }}" @selected(request('status') === $s)>{{ $s }}</option>
                     @endforeach
                 </select>
-                <button class="rounded bg-gray-800 px-3 py-2 text-white">Filter</button>
+                <button class="btn btn-dark">Filter</button>
             </form>
 
-            <div class="overflow-x-auto rounded-lg bg-white shadow">
+            <div class="card overflow-x-auto">
                 <table class="min-w-full text-left text-sm">
-                    <thead class="border-b text-gray-500">
+                    <thead class="text-gray-500">
                         <tr><th class="px-6 py-3">Kode</th><th class="px-6 py-3">Pelanggan</th><th class="px-6 py-3">Jenis</th><th class="px-6 py-3">Kunjungan</th><th class="px-6 py-3">Total</th><th class="px-6 py-3">Pesanan</th><th class="px-6 py-3">Pembayaran</th></tr>
                     </thead>
                     <tbody>
                         @forelse ($orders as $order)
                             @php $last = $order->payments->last(); @endphp
-                            <tr class="border-b last:border-0">
-                                <td class="px-6 py-3 font-mono"><a class="text-indigo-600" href="{{ route('admin.orders.show', $order) }}">{{ $order->order_code }}</a></td>
+                            <tr class="last:border-0">
+                                <td class="px-6 py-3 font-mono"><a class="text-emerald-600" href="{{ route('admin.orders.show', $order) }}">{{ $order->order_code }}</a></td>
                                 <td class="px-6 py-3">{{ $order->user->name }}</td>
                                 <td class="px-6 py-3">{{ $order->isSchool() ? 'Sekolah' : 'Umum' }}</td>
                                 <td class="px-6 py-3">{{ $order->visit_date->format('d M Y') }}</td>

@@ -5,7 +5,7 @@
 
     <div class="py-8">
         <div class="mx-auto max-w-3xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <div class="rounded-lg bg-white p-6 shadow text-sm space-y-1">
+            <div class="card p-6 text-sm space-y-1">
                 <div>Pelanggan: {{ $order->user->name }} ({{ $order->user->email }})</div>
                 <div>Jenis: {{ $order->isSchool() ? 'Paket sekolah' : 'Tiket umum' }}</div>
                 <div>Tanggal kunjungan: {{ $order->visit_date->format('d M Y') }}</div>
@@ -19,12 +19,12 @@
             </div>
 
             @if ($order->schoolSubmission)
-                <div class="rounded-lg bg-white p-6 shadow text-sm">
-                    <a class="text-indigo-600" href="{{ route('admin.school-submissions.show', $order->schoolSubmission) }}">Lihat pengajuan sekolah &rarr;</a>
+                <div class="card p-6 text-sm">
+                    <a class="text-emerald-600" href="{{ route('admin.school-submissions.show', $order->schoolSubmission) }}">Lihat pengajuan sekolah &rarr;</a>
                 </div>
             @endif
 
-            <div class="rounded-lg bg-white p-6 shadow">
+            <div class="card p-6">
                 <h3 class="font-semibold">Pembayaran</h3>
                 <ul class="mt-3 space-y-2 text-sm">
                     @forelse ($order->payments as $payment)
@@ -41,12 +41,12 @@
             </div>
 
             @if ($order->eTickets->isNotEmpty())
-                <div class="rounded-lg bg-white p-6 shadow text-sm">
+                <div class="card p-6 text-sm">
                     E-ticket: @foreach ($order->eTickets as $t)<span class="font-mono">{{ $t->ticket_code }}</span> @endforeach
                 </div>
             @endif
 
-            <a href="{{ route('admin.orders.index') }}" class="text-sm text-indigo-600">&larr; Kembali</a>
+            <a href="{{ route('admin.orders.index') }}" class="text-sm text-emerald-600">&larr; Kembali</a>
         </div>
     </div>
 </x-app-layout>

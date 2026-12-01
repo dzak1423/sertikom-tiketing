@@ -9,7 +9,7 @@
 
     <div>
         <x-input-label for="type" value="Jenis" />
-        <select id="type" name="type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+        <select id="type" name="type" class="mt-1 block w-full rounded-md shadow-sm">
             <option value="ticket" @selected(old('type', $p?->type) === 'ticket')>Tiket umum</option>
             <option value="school_package" @selected(old('type', $p?->type) === 'school_package')>Paket sekolah</option>
         </select>
@@ -18,7 +18,7 @@
 
     <div>
         <x-input-label for="description" value="Deskripsi" />
-        <textarea id="description" name="description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('description', $p?->description) }}</textarea>
+        <textarea id="description" name="description" rows="3" class="mt-1 block w-full rounded-md shadow-sm">{{ old('description', $p?->description) }}</textarea>
         <x-input-error :messages="$errors->get('description')" class="mt-1" />
     </div>
 
@@ -37,7 +37,7 @@
 
     <div>
         <x-input-label for="terms" value="Ketentuan kunjungan" />
-        <textarea id="terms" name="terms" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('terms', $p?->terms) }}</textarea>
+        <textarea id="terms" name="terms" rows="3" class="mt-1 block w-full rounded-md shadow-sm">{{ old('terms', $p?->terms) }}</textarea>
         <x-input-error :messages="$errors->get('terms')" class="mt-1" />
     </div>
 
@@ -51,7 +51,7 @@
     </div>
 
     <label class="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $p?->is_active ?? true)) class="rounded border-gray-300">
+        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $p?->is_active ?? true)) class="rounded">
         Tampilkan di katalog
     </label>
 </div>

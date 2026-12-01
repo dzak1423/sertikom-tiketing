@@ -5,7 +5,7 @@
 
     <div class="py-8">
         <div class="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
-            <div class="rounded-lg bg-white p-6 shadow" x-data="{ qty: {{ (int) old('quantity', 1) }}, price: {{ (int) $product->price }} }">
+            <div class="card p-6" x-data="{ qty: {{ (int) old('quantity', 1) }}, price: {{ (int) $product->price }} }">
                 <h3 class="text-lg font-semibold">{{ $product->name }}</h3>
                 <p class="text-emerald-600 font-bold">Rp {{ number_format($product->price, 0, ',', '.') }} / orang</p>
 
