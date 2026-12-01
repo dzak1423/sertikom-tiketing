@@ -58,7 +58,7 @@
         <h2 class="text-2xl font-bold">Galeri</h2>
         <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
             @foreach (range(1, 4) as $i)
-                <img src="{{ asset("images/gallery-$i.jpg") }}" alt="Suasana The Nice Park Rumpin {{ $i }}"
+                <img src="{{ asset("images/park$i.jpg") }}" alt="Suasana The Nice Park Rumpin {{ $i }}"
                      class="h-40 w-full rounded-lg object-cover md:h-48">
             @endforeach
         </div>

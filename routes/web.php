@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -11,6 +11,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SchoolSubmissionController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,11 +30,10 @@ Route::post('/midtrans/notification', [MidtransNotificationController::class, 'h
 | Setelah login: arahkan sesuai peran
 |--------------------------------------------------------------------------
 */
-Route::get('/dashboard', function () {
-    return auth()->user()->isAdmin()
+Route::get('/dashboard', fn (Request $request) => $request->user()->isAdmin()
         ? redirect()->route('admin.dashboard')
-        : redirect()->route('orders.index');
-})->middleware('auth')->name('dashboard');
+    : redirect()->route('orders.index')
+)->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

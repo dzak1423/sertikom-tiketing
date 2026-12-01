@@ -28,7 +28,7 @@ class Product extends Model
     {
         return $this->image
             ? asset('storage/' . $this->image)
-            : asset('images/placeholder.jpg');
+            : asset('images/park1 (1).jpg');
     }
 
     public function scopeActive(Builder $query): Builder

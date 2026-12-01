@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Committee;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class WorkshopController extends Controller
+class DashboardController extends Controller
 {
     //
 }
