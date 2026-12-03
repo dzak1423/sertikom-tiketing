@@ -58,3 +58,6 @@ table tbody tr:nth-child(even) { background-color: #f4f9f6; }
 
 /* Page titles */
 header h2 { font-size: 1.6rem; font-weight: 800; color: #064e3b; }
+
+/* Alpine: sembunyikan elemen sampai Alpine siap */
+[x-cloak] { display: none !important; }

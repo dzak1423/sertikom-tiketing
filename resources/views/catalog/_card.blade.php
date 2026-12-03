@@ -1,5 +1,5 @@
 <a href="{{ route('catalog.show', $product) }}" class="card block overflow-hidden transition hover:-translate-y-1 hover:shadow-2xl">
-    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="h-48 w-full object-cover">
+    <x-product-image :product="$product" class="h-48 w-full" />
     <div class="p-5">
         <h3 class="text-lg font-bold text-emerald-950">{{ $product->name }}</h3>
         <p class="mt-1 line-clamp-2 text-sm text-gray-600">{{ $product->description }}</p>

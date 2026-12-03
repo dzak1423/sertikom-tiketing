@@ -1,0 +1,21 @@
+<?php
+
+namespace App\View\Components;
+
+use App\Models\SchoolSubmission;
+use Illuminate\View\Component;
+use Illuminate\View\View;
+
+class AdminLayout extends Component
+{
+    public function __construct(public ?string $title = null)
+    {
+    }
+
+    public function render(): View
+    {
+        return view('layouts.admin', [
+            'pendingCount' => SchoolSubmission::where('review_status', SchoolSubmission::STATUS_PENDING)->count(),
+        ]);
+    }
+}

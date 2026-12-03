@@ -1,5 +1,5 @@
 @if (session('success') || session('info') || session('error'))
-    <div class="mx-auto mt-4 max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto mb-4 mt-4 max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8 {{ request()->routeIs('admin.*') ? '!mt-0 !max-w-none !px-0' : '' }}">
         @if (session('success'))
             <div class="rounded-md bg-green-50 p-4 text-sm text-green-800">{{ session('success') }}</div>
         @endif

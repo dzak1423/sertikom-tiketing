@@ -1,27 +1,29 @@
-<nav x-data="{ open: false }" class="px-4 pt-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-7xl rounded-2xl bg-white shadow-lg">
-        <div class="flex h-16 items-center justify-between px-4 sm:px-6">
-            <div class="flex items-center gap-6">
-                <a href="{{ route('catalog.index') }}" class="flex items-center gap-3">
-                    <x-application-logo class="h-10 w-10 text-sm" />
-                    <span class="hidden font-extrabold text-emerald-900 md:block">The Nice Park</span>
-                </a>
+<nav x-data="{ open: false }" class="fixed top-0 inset-x-0 z-50 w-full bg-white shadow-sm">
+    <!-- Full width container (no rounded corners on the bar itself, or keep it floating if you prefer) -->
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        
+        <!-- Left: Logo (takes up 1/3 of the space) -->
+        <div class="flex flex-1 items-center">
+            <a href="{{ route('catalog.index') }}" class="flex items-center gap-3">
+                <x-application-logo class="h-10 w-10 text-sm" />
+                <span class="hidden font-extrabold text-emerald-900 md:block">The Nice Park</span>
+            </a>
+        </div>
 
-                <div class="hidden items-center gap-1 sm:flex">
-                    <x-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">Katalog</x-nav-link>
-                    @auth
-                        @if (auth()->user()->isAdmin())
-                            <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">Dashboard</x-nav-link>
-                            <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">Tiket &amp; Paket</x-nav-link>
-                            <x-nav-link :href="route('admin.school-submissions.index')" :active="request()->routeIs('admin.school-submissions.*')">Pengajuan</x-nav-link>
-                            <x-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">Pesanan</x-nav-link>
-                        @else
-                            <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*') || request()->routeIs('tickets.*')">Pesanan Saya</x-nav-link>
-                        @endif
-                    @endauth
-                </div>
-            </div>
+        <!-- Middle: Navigation Links (centered, takes up 1/3 of the space) -->
+        <div class="hidden flex-1 items-center justify-center gap-2 sm:flex">
+            <x-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">Katalog</x-nav-link>
+            @auth
+                @if (auth()->user()->isAdmin())
+                    <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">Dashboard Admin</x-nav-link>
+                @else
+                    <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*') || request()->routeIs('tickets.*')">Pesanan Saya</x-nav-link>
+                @endif
+            @endauth
+        </div>
 
+        <!-- Right: User Profile & Mobile Menu Button (takes up 1/3 of the space) -->
+        <div class="flex flex-1 items-center justify-end">
             <div class="hidden items-center sm:flex">
                 @auth
                     <x-dropdown align="right" width="48">
@@ -53,27 +55,25 @@
                 </svg>
             </button>
         </div>
+    </div>
 
-        <div :class="{'block': open, 'hidden': ! open}" class="hidden space-y-1 px-4 pb-4 sm:hidden">
-            <x-responsive-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">Katalog</x-responsive-nav-link>
-            @auth
-                @if (auth()->user()->isAdmin())
-                    <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">Dashboard</x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">Tiket &amp; Paket</x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('admin.school-submissions.index')" :active="request()->routeIs('admin.school-submissions.*')">Pengajuan</x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">Pesanan</x-responsive-nav-link>
-                @else
-                    <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*') || request()->routeIs('tickets.*')">Pesanan Saya</x-responsive-nav-link>
-                @endif
-                <x-responsive-nav-link :href="route('profile.edit')">Profil</x-responsive-nav-link>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">Keluar</x-responsive-nav-link>
-                </form>
+    <!-- Mobile Menu Dropdown -->
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden space-y-1 px-4 pb-4 sm:hidden bg-white">
+        <x-responsive-nav-link :href="route('catalog.index')" :active="request()->routeIs('catalog.*')">Katalog</x-responsive-nav-link>
+        @auth
+            @if (auth()->user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">Dashboard Admin</x-responsive-nav-link>
             @else
-                <x-responsive-nav-link :href="route('login')">Masuk</x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('register')">Daftar</x-responsive-nav-link>
-            @endauth
-        </div>
+                <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*') || request()->routeIs('tickets.*')">Pesanan Saya</x-responsive-nav-link>
+            @endif
+            <x-responsive-nav-link :href="route('profile.edit')">Profil</x-responsive-nav-link>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">Keluar</x-responsive-nav-link>
+            </form>
+        @else
+            <x-responsive-nav-link :href="route('login')">Masuk</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('register')">Daftar</x-responsive-nav-link>
+        @endauth
     </div>
 </nav>

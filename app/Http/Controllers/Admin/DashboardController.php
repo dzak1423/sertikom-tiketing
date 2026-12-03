@@ -23,9 +23,15 @@ class DashboardController extends Controller
 
         $latest = Order::with(['user', 'payments'])   // eager loading (N+1 fix)
             ->latest()
-            ->take(10)
+            ->take(8)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'latest'));
+        $pending = SchoolSubmission::with('order')    // eager loading (N+1 fix)
+            ->where('review_status', SchoolSubmission::STATUS_PENDING)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('admin.dashboard', compact('stats', 'latest', 'pending'));
     }
 }

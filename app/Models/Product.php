@@ -24,11 +24,10 @@ class Product extends Model
         ];
     }
 
-    public function getImageUrlAttribute(): string
+    /** Gambar utama milik produk ini sendiri. Null jika belum diunggah (tidak ada gambar bersama). */
+    public function getImageUrlAttribute(): ?string
     {
-        return $this->image
-            ? asset('storage/' . $this->image)
-            : asset('images/park1 (1).jpg');
+        return $this->image ? asset('storage/' . $this->image) : null;
     }
 
     public function scopeActive(Builder $query): Builder
@@ -44,5 +43,10 @@ class Product extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('sort_order')->orderBy('id');
     }
 }
