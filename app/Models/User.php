@@ -35,16 +35,6 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN;
     }
 
-    public function isCommittee(): bool
-    {
-        return $this->isAdmin();
-    }
-
-    public function registrations(): HasMany
-    {
-        return $this->hasMany(Registration::class);
-    }
-
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);

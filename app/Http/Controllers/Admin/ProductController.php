@@ -3,63 +3,104 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
-        //
+        $products = Product::latest()->paginate(10);
+
+        return view('admin.products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('admin.products.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        //
+        $data = $this->validated($request);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        Product::create($data);
+
+        return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dibuat.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Product $product): View
     {
-        //
+        return view('admin.products.edit', compact('product'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Product $product): RedirectResponse
     {
-        //
+        $data = $this->validated($request);
+
+        if ($request->hasFile('image')) {
+            if ($product->image) {
+                Storage::disk('public')->delete($product->image);
+            }
+            $data['image'] = $request->file('image')->store('products', 'public');
+        }
+
+        $product->update($data);
+
+        return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Product $product): RedirectResponse
     {
-        //
+        // A product that already has orders cannot be deleted; hide it instead
+        if ($product->orderItems()->exists()) {
+            $product->update(['is_active' => false]);
+
+            return redirect()->route('admin.products.index')
+                ->with('info', 'Produk sudah punya pesanan, jadi dinonaktifkan (tidak dihapus).');
+        }
+
+        if ($product->image) {
+            Storage::disk('public')->delete($product->image);
+        }
+
+        $product->delete();
+
+        return redirect()->route('admin.products.index')->with('success', 'Produk dihapus.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    private function validated(Request $request): array
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'type' => ['required', 'in:' . Product::TYPE_TICKET . ',' . Product::TYPE_SCHOOL_PACKAGE],
+            'description' => ['nullable', 'string'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'min_participants' => ['nullable', 'integer', 'min:1', 'required_if:type,' . Product::TYPE_SCHOOL_PACKAGE],
+            'terms' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'max:2048'],
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'price.required' => 'Harga wajib diisi.',
+            'min_participants.required_if' => 'Minimal peserta wajib diisi untuk paket sekolah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
+
+        unset($data['image']);
+        $data['is_active'] = $request->boolean('is_active');
+
+        if ($data['type'] === Product::TYPE_TICKET) {
+            $data['min_participants'] = null;
+        }
+
+        return $data;
     }
 }

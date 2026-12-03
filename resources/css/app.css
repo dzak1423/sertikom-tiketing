@@ -1,3 +1,60 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    background-color: #eaf3ee;
+    color: #1f2937;
+}
+
+/* No outlines anywhere */
+*:focus, *:focus-visible { outline: none !important; }
+
+/* Surfaces: depth comes from shadows only */
+.card {
+    background-color: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 14px 34px -12px rgba(6, 78, 59, .22), 0 2px 8px rgba(6, 78, 59, .06);
+}
+.site-footer { background-color: #fff; box-shadow: 0 -12px 30px -14px rgba(6, 78, 59, .25); }
+
+/* Buttons */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border: 0; border-radius: 9999px; padding: .65rem 1.5rem;
+    font-size: .875rem; font-weight: 700; line-height: 1.25rem; cursor: pointer; text-decoration: none;
+    transition: box-shadow .2s, transform .2s, background-color .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background-color: #059669; color: #fff; box-shadow: 0 10px 22px -8px rgba(5, 150, 105, .75); }
+.btn-primary:hover { background-color: #047857; box-shadow: 0 16px 30px -8px rgba(5, 150, 105, .8); }
+.btn-soft { background-color: #fff; color: #065f46; box-shadow: 0 8px 20px -8px rgba(6, 78, 59, .4); }
+.btn-soft:hover { box-shadow: 0 14px 28px -8px rgba(6, 78, 59, .45); }
+.btn-dark { background-color: #1f2937; color: #fff; box-shadow: 0 10px 22px -8px rgba(31, 41, 55, .6); }
+.btn-warn { background-color: #f59e0b; color: #fff; box-shadow: 0 10px 22px -8px rgba(245, 158, 11, .7); }
+.btn-danger { background-color: #e11d48; color: #fff; box-shadow: 0 10px 22px -8px rgba(225, 29, 72, .7); }
+
+/* Form fields: flat fill, solid outline, no gradient, no transition */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]), select, textarea {
+    border: 2px solid #059669 !important;
+    border-radius: .9rem !important;
+    background-color: #fff !important;
+    padding: .7rem 1rem;
+    box-shadow: 0 4px 10px rgba(6, 78, 59, .12) !important;
+    transition: none !important;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):focus, select:focus, textarea:focus {
+    border: 2px solid #059669 !important;
+    background-color: #fff !important;
+    box-shadow: 0 4px 10px rgba(6, 78, 59, .12) !important;
+}
+
+/* Tables: zebra rows instead of lines */
+table thead th { color: #047857; font-weight: 700; padding-top: .9rem; padding-bottom: .9rem; text-align: left; }
+table tbody tr:nth-child(even) { background-color: #f4f9f6; }
+
+/* Page titles */
+header h2 { font-size: 1.6rem; font-weight: 800; color: #064e3b; }
